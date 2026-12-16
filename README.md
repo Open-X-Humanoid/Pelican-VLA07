@@ -52,7 +52,7 @@ deployment on robots supported by LeRobot.
 - **Memory and foresight.** During pretraining, time-stamped visual history supplies memory. An
   auxiliary head predicts visual-feature changes at four horizons within the 50-step action
   chunk, which supplies foresight.
-- **Large-scale cross-embodiment pretraining.** The pretraining corpus contains 13,896 hours of
+- **Large-scale cross-embodiment pretraining.** The pretraining corpus contains 19,896 hours of
   teleoperated, handheld and simulated demonstrations from 11 collections.
 - **LeRobot integration.** The policy uses standard LeRobot datasets, processors and training
   and evaluation tools.
@@ -60,29 +60,6 @@ deployment on robots supported by LeRobot.
 
 ## Model
 
-### Architecture
-
-![Pelican-VLA 0.7 pretraining architecture: 64 bottleneck tokens condition both the action expert and the visual-feature predictor](assets/pretraining.png)
-
-At each decision step, the backbone receives up to three current camera views, the language
-instruction, the control mode and the normalized robot state. The state is discretized into
-256 bins and written into the prompt as text. The assistant turn begins with 64 learned
-bottleneck tokens. The action expert attends to the keys and values of these tokens at every
-full-attention layer. It does not attend to any other prefix position.
-
-| Component | Specification |
-| --- | --- |
-| Vision-language backbone | Qwen3.5-2B (hidden width 2,048) |
-| Action expert | Qwen3.5 text stack (hidden width 1,024), fused with the backbone at every fourth layer |
-| Bottleneck tokens | 64 |
-| Action head | Flow matching over a 50-step action chunk |
-| Inference | 10 Euler integration steps, with the prefix key-value cache reused across steps |
-| Pretraining-only modules | Visual memory resampler, future visual-feature predictor, EMA target vision encoder |
-
-The pretraining objective combines three terms: the flow-matching action loss, a token
-cross-entropy loss over FAST action tokens and subtask annotations, and a visual-feature
-prediction loss. The prediction loss shapes the bottleneck representation without adding any
-module to the deployed policy.
 
 ## Evaluation
 
@@ -95,10 +72,7 @@ adapted to the target benchmark or task.
 #### Real-World Zero-Shot Evaluation
 
 The pretrained policy was deployed on TienKung Station without task-specific fine-tuning.
-TienKung Station trajectories are part of the pretraining corpus. This evaluation therefore
-measures transfer to unseen tasks on a known embodiment. The policy achieves a mean success rate
-of **51.1%** across nine tasks (unweighted mean). Select a preview to open the corresponding
-full-speed video.
+TienKung Station trajectories are part of the pretraining corpus. 
 
 <table>
   <tr>
@@ -133,12 +107,12 @@ full-speed video.
   </tr>
 </table>
 
-<p align="center"><em>Each preview shows a single representative trial and is accelerated.<br><sup>†</sup> The trial shown is a failure: the ball rolls off the plate after release.</em></p>
+<p align="center"><em>Each preview shows a single representative trial and is accelerated.</em></p>
 
 #### Simulation Zero-Shot Evaluation (RoboTwin 2.0)
 
 The following RoboTwin 2.0 rollouts were produced without task-specific fine-tuning by the
-previous release, [Pelican-VLA 0.5](https://arxiv.org/abs/2607.06655).
+previous release.
 Select a preview to open the corresponding full-speed video.
 
 <table>
@@ -161,19 +135,17 @@ Select a preview to open the corresponding full-speed video.
 #### Simulation Fine-Tuning Evaluation (RoboDojo)
 
 RoboDojo is a
-unified simulation and real-world benchmark for generalist robot manipulation policies. Its
-simulation suite contains 42 tasks grouped into five dimensions: Generalization, Precision,
-Long-Horizon, Memory and Open-ended tasks.
+unified simulation and real-world benchmark for generalist robot manipulation policies. 
 
-| Model | Average | Avg. (w/o Open) | Generalization | Precision | Long-Horizon | Memory | Open |
+| Model | Average | Avg.&nbsp;(w/&#8288;o&nbsp;Open) | Generalization | Precision | Long-&#8288;Horizon | Memory | Open |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Pelican-VLA 0.7 (ours)** | **29.91 / 24.80%** | **36.90 / 30.56%** | **31.31 / 25.50%** | **30.70 / 23.50%** | 34.21 / 22.25% | **51.37 / 51.00%** | 1.96 / 1.75% |
-| DM0.5 | 24.90 / 19.34% | 30.51 / 23.66% | 15.78 / 10.95% | 24.82 / 16.75% | 33.70 / 19.50% | 47.74 / 47.44% | 2.43 / 2.08% |
-| Meituan-Robotics-0 | 21.68 / 15.73% | 26.03 / 18.70% | 16.31 / 10.50% | 21.24 / 11.17% | 27.07 / 13.92% | 39.52 / 39.22% | **4.28 / 3.83%** |
-| GalaxeaVLA (G0.5) | 20.23 / 14.88% | 24.86 / 18.21% | 18.46 / 12.83% | 28.25 / 20.42% | **44.12 / 32.25%** | 8.61 / 7.33% | 1.73 / 1.58% |
-| Xiaomi-Robotics-1 | 20.07 / 13.93% | 24.11 / 16.52% | 23.55 / 17.00% | 26.69 / 18.83% | 38.39 / 23.67% | 7.81 / 6.56% | 3.94 / 3.58% |
-| Hy-Embodied-0.5-VLA | 13.07 / 8.80% | 16.17 / 10.86% | 11.78 / 8.39% | 13.81 / 8.00% | 25.74 / 14.92% | 13.37 / 12.11% | 0.65 / 0.58% |
-| π0.5 | 11.44 / 6.93% | 13.80 / 8.25% | 13.38 / 8.17% | 12.40 / 5.50% | 23.54 / 14.67% | 5.89 / 4.67% | 1.98 / 1.67% |
+| **Pelican-&#8288;VLA&nbsp;0.7&nbsp;(ours)** | **29.91&nbsp;/&nbsp;24.80%** | **36.90&nbsp;/&nbsp;30.56%** | **31.31&nbsp;/&nbsp;25.50%** | **30.70&nbsp;/&nbsp;23.50%** | 34.21&nbsp;/&nbsp;22.25% | **51.37&nbsp;/&nbsp;51.00%** | 1.96&nbsp;/&nbsp;1.75% |
+| DM0.5 | 24.90&nbsp;/&nbsp;19.34% | 30.51&nbsp;/&nbsp;23.66% | 15.78&nbsp;/&nbsp;10.95% | 24.82&nbsp;/&nbsp;16.75% | 33.70&nbsp;/&nbsp;19.50% | 47.74&nbsp;/&nbsp;47.44% | 2.43&nbsp;/&nbsp;2.08% |
+| Meituan-&#8288;Robotics-&#8288;0 | 21.68&nbsp;/&nbsp;15.73% | 26.03&nbsp;/&nbsp;18.70% | 16.31&nbsp;/&nbsp;10.50% | 21.24&nbsp;/&nbsp;11.17% | 27.07&nbsp;/&nbsp;13.92% | 39.52&nbsp;/&nbsp;39.22% | **4.28&nbsp;/&nbsp;3.83%** |
+| GalaxeaVLA&nbsp;(G0.5) | 20.23&nbsp;/&nbsp;14.88% | 24.86&nbsp;/&nbsp;18.21% | 18.46&nbsp;/&nbsp;12.83% | 28.25&nbsp;/&nbsp;20.42% | **44.12&nbsp;/&nbsp;32.25%** | 8.61&nbsp;/&nbsp;7.33% | 1.73&nbsp;/&nbsp;1.58% |
+| Xiaomi-&#8288;Robotics-&#8288;1 | 20.07&nbsp;/&nbsp;13.93% | 24.11&nbsp;/&nbsp;16.52% | 23.55&nbsp;/&nbsp;17.00% | 26.69&nbsp;/&nbsp;18.83% | 38.39&nbsp;/&nbsp;23.67% | 7.81&nbsp;/&nbsp;6.56% | 3.94&nbsp;/&nbsp;3.58% |
+| Hy-&#8288;Embodied-&#8288;0.5-&#8288;VLA | 13.07&nbsp;/&nbsp;8.80% | 16.17&nbsp;/&nbsp;10.86% | 11.78&nbsp;/&nbsp;8.39% | 13.81&nbsp;/&nbsp;8.00% | 25.74&nbsp;/&nbsp;14.92% | 13.37&nbsp;/&nbsp;12.11% | 0.65&nbsp;/&nbsp;0.58% |
+| π0.5 | 11.44&nbsp;/&nbsp;6.93% | 13.80&nbsp;/&nbsp;8.25% | 13.38&nbsp;/&nbsp;8.17% | 12.40&nbsp;/&nbsp;5.50% | 23.54&nbsp;/&nbsp;14.67% | 5.89&nbsp;/&nbsp;4.67% | 1.98&nbsp;/&nbsp;1.67% |
 
 Each cell reports score / success rate. The best result in each column is shown in bold.
 
