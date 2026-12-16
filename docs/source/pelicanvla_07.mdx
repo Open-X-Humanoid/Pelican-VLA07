@@ -1,0 +1,120 @@
+# PelicanVLA-0.7
+
+PelicanVLA-0.7 is a Vision-Language-Action policy built on **Qwen3.5-2B** with a **flow-matching action expert**. The LeRobot integration is the flow-matching policy path of the original model: it loads the pretrained weights and fine-tunes and runs them with the standard `lerobot-train` and inference APIs.
+
+## Model Overview
+
+- **Backbone.** Qwen3.5-2B: a vision tower followed by a text stack in which gated-delta-net (linear attention) layers are interleaved with gated full-attention layers, with multimodal RoPE.
+- **Action expert.** A narrower Qwen3.5 text stack (hidden 1024, MLP 3072) with the same layer layout, run layer by layer alongside the VLM. At every full-attention layer the expert's queries attend to the concatenated `[prefix, suffix]` keys and values; linear-attention layers run on each stream separately.
+- **Bottleneck tokens.** The prompt ends with 64 learned bottleneck slots that open the assistant turn. With `action_attend_bot_only=true` (the default) they are the only part of the prefix the expert reads, so everything the VLM contributes to the action passes through them.
+- **State in the prompt.** The normalized state is discretized into 256 bins over `[-3, 3]` and written into the prompt, so there is no state token in the expert.
+- **Flow matching.** The expert predicts a velocity field over a chunk of `chunk_size` actions; inference integrates it in `num_inference_steps` Euler steps, reusing the prefix keys and values across steps.
+
+Per sample the prompt is:
+
+```
+system:    You are a helpful physical assistant.
+user:      <image> ... <image> Task: {task}; Control Mode: <joint>; State: {256-bin state}
+assistant: <|bot|> x 64
+```
+
+right-padded to `max_prompt_length + num_bot_tokens` tokens.
+
+The original model also trains a VQA/subtask loss, FAST action tokens with an autoregressive head, a future-frame prediction loss and a visual memory window. None of those are part of this integration; the FAST tokens are still registered in the tokenizer because they fix the vocabulary size and the id of the bottleneck token.
+
+## Installation
+
+1. Install LeRobot by following the [Installation Guide](./installation).
+2. Install the PelicanVLA-0.7 extra:
+
+   ```bash
+   pip install -e ".[pelicanvla_07]"
+   ```
+
+3. On CUDA, install [`flash-linear-attention`](https://github.com/fla-org/flash-linear-attention) and [`causal-conv1d`](https://github.com/Dao-AILab/causal-conv1d) builds that match your PyTorch and CUDA versions. Without them Qwen3.5 runs its linear-attention layers on a pure-PyTorch fallback, which is much slower and uses more memory.
+
+## Data Requirements
+
+- One or more cameras (`observation.images.*`). Images are resized with padding to `image_resolution` (224x224) before the Qwen3.5 image processor.
+- `observation.state` and `action`, zero-padded to `max_state_dim` / `max_action_dim` (32). Only the dataset's own action dimensions are scored by the loss.
+- A task string in the dataset's `task` field.
+- Mean/std statistics for `observation.state` and `action`. Normalization uses `(x - mean) / (std + 1e-6)`, as in pretraining.
+
+With `use_relative_actions=true` the action becomes `action - state` on every dimension whose name does not contain an entry of `relative_exclude_joints` (default `["gripper"]`), before normalization. The statistics must then describe the relative actions. The postprocessor adds the state back.
+
+## Fine-tuning
+
+Start from the converted pretrained checkpoint with `--policy.path`. The architecture comes from the checkpoint; the flags below are the ones a fine-tune typically sets:
+
+```bash
+lerobot-train \
+  --policy.path=<org>/pelicanvla_07_base \
+  --policy.use_relative_actions=true \
+  --policy.gradient_checkpointing=true \
+  --policy.device=cuda \
+  --policy.optimizer_lr=5e-5 \
+  --policy.scheduler_warmup_steps=500 \
+  --policy.scheduler_decay_steps=40000 \
+  --policy.scheduler_decay_lr=5e-6 \
+  --dataset.repo_id=your_org/your_dataset \
+  --batch_size=12 \
+  --steps=40000 \
+  --output_dir=./outputs/pelicanvla_07_finetune
+```
+
+For multi-GPU training use `accelerate launch --multi_gpu --num_processes=N $(which lerobot-train) ...`. Note that the learning-rate schedule is defined in steps, so changing the number of GPUs changes how much data one schedule covers. Sharded training (`--parallelism.dp_shard`) is not supported: the forward passes call the layers' sub-modules directly, which FSDP wrapping would bypass.
+
+On one 80 GB GPU with gradient checkpointing, batch 12 takes about 28 GB and 1.5-1.7 s per step.
+
+### Checkpoints, processors and overrides
+
+`vlm_model_name_or_path` is stored in the policy config and in the saved preprocessor (`image_keys` and the camera resolution are stored there too). The tokenizer and image processor are always read from it. Saved checkpoints set `load_vlm_weights=false`, since the VLM weights are part of the checkpoint itself.
+
+To use a Qwen3.5 copy at another location, edit the `vlm_model_name_or_path` entry in `config.json` and in `policy_preprocessor.json` (the `pelicanvla_07_prompt_processor` step), or pass `preprocessor_overrides={"pelicanvla_07_prompt_processor": {"vlm_model_name_or_path": "..."}}` to `load_pretrained_policy_processors`. With `lerobot-eval` or `lerobot-train`, `--rename_map` maps differently named dataset or environment cameras onto the camera names stored in the checkpoint.
+
+The camera set of the dataset defines the images in the prompt, in the order of the dataset features. The model accepts any number of cameras but was pretrained with three (a head view and two wrist views).
+
+### Key Parameters
+
+| Parameter                 | Default       | Description                                                           |
+| ------------------------- | ------------- | --------------------------------------------------------------------- |
+| `use_relative_actions`    | `false`       | Predict `action - state` on non-excluded joints                       |
+| `relative_exclude_joints` | `["gripper"]` | Name substrings kept absolute                                         |
+| `control_mode`            | `"joint"`     | Written into the prompt; the pretrain used `joint` and `end_effector` |
+| `num_bot_tokens`          | `64`          | Bottleneck slots                                                      |
+| `action_attend_bot_only`  | `true`        | Restrict the expert to the bottleneck slots                           |
+| `freeze_vision_encoder`   | `false`       | Freeze the vision tower                                               |
+| `train_expert_only`       | `false`       | Freeze the whole VLM                                                  |
+| `knowledge_insulation`    | `false`       | Stop the action loss from reaching the VLM through the keys/values    |
+| `num_inference_steps`     | `10`          | Euler steps at inference                                              |
+
+## Converting an Original Checkpoint
+
+`examples/pelicanvla_07/convert_original_checkpoint.py` converts a checkpoint of the original code base. It drops the memory resampler, the future-frame predictor and the EMA vision tower, and fails if any other tensor does not match:
+
+```bash
+python examples/pelicanvla_07/convert_original_checkpoint.py \
+  --src /path/to/original/pretrained_model \
+  --dst ./pelicanvla_07_base \
+  --vlm Qwen/Qwen3.5-2B
+```
+
+The port was checked against the original implementation on the same batch: the preprocessed inputs are bit-identical, and in float32 the flow-matching loss agrees to a relative 2e-6.
+
+## Results
+
+Evaluate a fine-tuned checkpoint in simulation with `lerobot-eval`, for example on LIBERO (use `n_episodes >= 50` per suite):
+
+```bash
+lerobot-eval \
+  --policy.path=<org>/<your_pelicanvla_07_libero_checkpoint> \
+  --policy.device=cuda \
+  --env.type=libero \
+  --env.task=libero_spatial \
+  --env.observation_height=256 \
+  --env.observation_width=256 \
+  --eval.batch_size=1 \
+  --eval.n_episodes=50
+```
+
+Results will be listed here together with the published checkpoint and the hardware used.

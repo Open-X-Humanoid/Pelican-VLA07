@@ -1,0 +1,23 @@
+PelicanVLA-0.7 on LeRobot
+Copyright 2026 WFM System Group, Beijing Innovation Center of Humanoid Robotics (X-Humanoid)
+
+This product is a modified version of LeRobot (https://github.com/huggingface/lerobot),
+Copyright 2024 The Hugging Face team, licensed under the Apache License, Version 2.0.
+Third-party components bundled with LeRobot keep the licenses listed in LICENSE.
+
+Files added by the WFM System Group, X-Humanoid:
+  src/lerobot/policies/pelicanvla_07/
+  docs/source/pelicanvla_07.mdx
+  docs/source/policy_pelicanvla_07_README.md
+  examples/pelicanvla_07/
+  examples/port_datasets/port_tianyi.py
+  tests/policies/pelicanvla_07/
+  NOTICE
+
+LeRobot files modified by the WFM System Group, X-Humanoid:
+  README.md                                       rewritten for this repository
+  pyproject.toml                                  pelicanvla_07 extra
+  src/lerobot/policies/__init__.py                PelicanVLA-0.7 registration
+  src/lerobot/templates/lerobot_modelcard_template.md   PelicanVLA-0.7 model card entry
+  docs/source/_toctree.yml                        PelicanVLA-0.7 documentation page
+  CONTRIBUTING.md, SECURITY.md, .github/          scope notes and CI for this repository

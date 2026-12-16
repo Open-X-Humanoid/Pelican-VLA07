@@ -67,7 +67,7 @@ TienKung Station trajectories are part of the pretraining corpus.
     <th align="center"><sub>Pick up the purple toy</sub></th>
     <th align="center"><sub>Put the purple toy on the plate</sub></th>
     <th align="center"><sub>Put the purple toy in the tray</sub></th>
-    <th align="center"><sub>Move the purple toy between plates</sub></th>
+    <th align="center"><sub>Move the toy between plates</sub></th>
   </tr>
   <tr>
     <td align="center"><a href="assets/real-world/toy-pickup.mp4"><img src="assets/real-world/toy-pickup.gif" alt="Picking up the purple toy"></a></td>
