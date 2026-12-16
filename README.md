@@ -1,12 +1,4 @@
-<p align="center">
-  <img src="assets/pelican.png" width="96" alt="Pelican-VLA logo">
-</p>
-
-<h1 align="center">Pelican-VLA</h1>
-
-<p align="center">
-  <strong>Learning to Act from Memory and Foresight through Predictive Bottleneck Tokens</strong>
-</p>
+# Pelican-VLA 0.7: Learning to Act from Memory and Foresight through Predictive Bottleneck Tokens
 
 <p align="center">
   WFM System Group, Beijing Innovation Center of Humanoid Robotics (X-Humanoid)
@@ -295,7 +287,7 @@ All other components behave as in upstream LeRobot.
 | [`examples/port_datasets/port_tianyi.py`](./examples/port_datasets/port_tianyi.py) | Tianyi 2.5 / RoboMIND dataset converter |
 | [`docs/source/pelicanvla_07.mdx`](./docs/source/pelicanvla_07.mdx) | Model documentation |
 | [`tests/policies/pelicanvla_07/`](./tests/policies/pelicanvla_07) | Unit tests |
-| [`assets/`](./assets) | Figures, demonstration videos and evaluation results |
+| [`assets/`](./assets) | Demonstration videos |
 
 A complete list of added and modified files is provided in [`NOTICE`](./NOTICE). For topics
 not specific to Pelican-VLA 0.7, such as datasets, hardware setup, other policies and the
