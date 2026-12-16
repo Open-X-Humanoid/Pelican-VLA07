@@ -23,7 +23,6 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2607.06655">Paper</a> ·
   <a href="#overview">Overview</a> ·
-  <a href="#model">Model</a> ·
   <a href="#evaluation">Evaluation</a> ·
   <a href="#getting-started">Getting Started</a> ·
   <a href="#repository-structure">Repository Structure</a> ·
@@ -56,9 +55,6 @@ deployment on robots supported by LeRobot.
   teleoperated, handheld and simulated demonstrations from 11 collections.
 - **LeRobot integration.** The policy uses standard LeRobot datasets, processors and training
   and evaluation tools.
-
-
-## Model
 
 
 ## Evaluation
@@ -97,7 +93,7 @@ TienKung Station trajectories are part of the pretraining corpus.
   </tr>
   <tr>
     <th align="center"><sub>Put the bottle in the basket</sub></th>
-    <th align="center"><sub>Put the ball on the pink plate<sup>†</sup></sub></th>
+    <th align="center"><sub>Put the ball on the pink plate</sub></th>
     <th align="center"><sub>Put the cloth in the pink basket</sub></th>
   </tr>
   <tr>
