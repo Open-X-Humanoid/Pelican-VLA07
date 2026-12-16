@@ -102,9 +102,9 @@ full-speed video.
 
 <table>
   <tr>
-    <th align="center">Pick up the purple toy<br>90%</th>
-    <th align="center">Put the purple toy on the plate<br>70%</th>
-    <th align="center">Put the purple toy in the tray<br>60%</th>
+    <th align="center"><sub>Pick up the purple toy</sub></th>
+    <th align="center"><sub>Put the purple toy on the plate</sub></th>
+    <th align="center"><sub>Put the purple toy in the tray</sub></th>
   </tr>
   <tr>
     <td align="center"><a href="assets/real-world/toy-pickup.mp4"><img src="assets/real-world/toy-pickup.gif" alt="Picking up the purple toy"></a></td>
@@ -112,9 +112,9 @@ full-speed video.
     <td align="center"><a href="assets/real-world/toy-tray.mp4"><img src="assets/real-world/toy-tray.gif" alt="Putting the purple toy in the tray"></a></td>
   </tr>
   <tr>
-    <th align="center">Move the purple toy from the pink plate to the yellow plate<br>50%</th>
-    <th align="center">Pick up the tennis ball<br>50%</th>
-    <th align="center">Move the ball from the yellow plate to the pink plate<br>40%</th>
+    <th align="center"><sub>Move the purple toy between plates</sub></th>
+    <th align="center"><sub>Pick up the tennis ball</sub></th>
+    <th align="center"><sub>Move the ball between plates</sub></th>
   </tr>
   <tr>
     <td align="center"><a href="assets/real-world/toy-plates.mp4"><img src="assets/real-world/toy-plates.gif" alt="Moving the purple toy between plates"></a></td>
@@ -122,9 +122,9 @@ full-speed video.
     <td align="center"><a href="assets/real-world/ball-transfer.mp4"><img src="assets/real-world/ball-transfer.gif" alt="Moving the ball between plates"></a></td>
   </tr>
   <tr>
-    <th align="center">Put the bottle in the basket<br>40%</th>
-    <th align="center">Pick up the tennis ball and put it on the pink plate<br>30%<sup>†</sup></th>
-    <th align="center">Put the cloth in the pink basket<br>30%</th>
+    <th align="center"><sub>Put the bottle in the basket</sub></th>
+    <th align="center"><sub>Put the ball on the pink plate<sup>†</sup></sub></th>
+    <th align="center"><sub>Put the cloth in the pink basket</sub></th>
   </tr>
   <tr>
     <td align="center"><a href="assets/real-world/bottle-basket.mp4"><img src="assets/real-world/bottle-basket.gif" alt="Putting the bottle in the basket"></a></td>
@@ -133,7 +133,7 @@ full-speed video.
   </tr>
 </table>
 
-<p align="center"><em>Each header reports the task success rate. Each preview shows a single representative trial and is accelerated.<br><sup>†</sup> The trial shown is a failure: the ball rolls off the plate after release.</em></p>
+<p align="center"><em>Each preview shows a single representative trial and is accelerated.<br><sup>†</sup> The trial shown is a failure: the ball rolls off the plate after release.</em></p>
 
 #### Simulation Zero-Shot Evaluation (RoboTwin 2.0)
 
@@ -143,10 +143,10 @@ Select a preview to open the corresponding full-speed video.
 
 <table>
   <tr>
-    <th align="center">Pick up a bottle</th>
-    <th align="center">Place a toy car on a platform</th>
-    <th align="center">Pick up a beverage bottle</th>
-    <th align="center">Turn on a switch</th>
+    <th align="center"><sub>Pick up a bottle</sub></th>
+    <th align="center"><sub>Place a toy car on a platform</sub></th>
+    <th align="center"><sub>Pick up a beverage bottle</sub></th>
+    <th align="center"><sub>Turn on a switch</sub></th>
   </tr>
   <tr>
     <td align="center"><a href="assets/robotwin-05/picking-up-bottle.mp4"><img src="assets/robotwin-05/picking-up-bottle.gif" alt="Picking up a bottle"></a></td>
@@ -186,8 +186,8 @@ rack. Select a preview to open the corresponding full-speed video.
 
 <table>
   <tr>
-    <th align="center">Stage 1: Locate the T-shirt collar<br>30%</th>
-    <th align="center">Stage 2: Hang the T-shirt on the drying rack<br>70%</th>
+    <th align="center"><sub>Stage 1: Locate the T-shirt collar</sub></th>
+    <th align="center"><sub>Stage 2: Hang the T-shirt on the drying rack</sub></th>
   </tr>
   <tr>
     <td align="center"><a href="assets/real-world-finetune/find-collar.mp4"><img src="assets/real-world-finetune/find-collar.gif" alt="Locating the collar of the T-shirt in the basin"></a></td>
@@ -195,7 +195,7 @@ rack. Select a preview to open the corresponding full-speed video.
   </tr>
 </table>
 
-<p align="center"><em>Each header reports the success rate of the corresponding stage. Each preview shows a single representative trial and is accelerated.</em></p>
+<p align="center"><em>Each preview shows a single representative trial and is accelerated.</em></p>
 
 ## Getting Started
 
