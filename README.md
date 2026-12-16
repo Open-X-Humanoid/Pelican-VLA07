@@ -67,30 +67,24 @@ TienKung Station trajectories are part of the pretraining corpus.
     <th align="center"><sub>Pick up the purple toy</sub></th>
     <th align="center"><sub>Put the purple toy on the plate</sub></th>
     <th align="center"><sub>Put the purple toy in the tray</sub></th>
+    <th align="center"><sub>Move the purple toy between plates</sub></th>
   </tr>
   <tr>
     <td align="center"><a href="assets/real-world/toy-pickup.mp4"><img src="assets/real-world/toy-pickup.gif" alt="Picking up the purple toy"></a></td>
     <td align="center"><a href="assets/real-world/toy-plate.mp4"><img src="assets/real-world/toy-plate.gif" alt="Putting the purple toy on the plate"></a></td>
     <td align="center"><a href="assets/real-world/toy-tray.mp4"><img src="assets/real-world/toy-tray.gif" alt="Putting the purple toy in the tray"></a></td>
+    <td align="center"><a href="assets/real-world/toy-plates.mp4"><img src="assets/real-world/toy-plates.gif" alt="Moving the purple toy between plates"></a></td>
   </tr>
   <tr>
-    <th align="center"><sub>Move the purple toy between plates</sub></th>
     <th align="center"><sub>Pick up the tennis ball</sub></th>
     <th align="center"><sub>Move the ball between plates</sub></th>
-  </tr>
-  <tr>
-    <td align="center"><a href="assets/real-world/toy-plates.mp4"><img src="assets/real-world/toy-plates.gif" alt="Moving the purple toy between plates"></a></td>
-    <td align="center"><a href="assets/real-world/ball-pickup.mp4"><img src="assets/real-world/ball-pickup.gif" alt="Picking up the tennis ball"></a></td>
-    <td align="center"><a href="assets/real-world/ball-transfer.mp4"><img src="assets/real-world/ball-transfer.gif" alt="Moving the ball between plates"></a></td>
-  </tr>
-  <tr>
     <th align="center"><sub>Put the bottle in the basket</sub></th>
-    <th align="center"><sub>Put the ball on the pink plate</sub></th>
     <th align="center"><sub>Put the cloth in the pink basket</sub></th>
   </tr>
   <tr>
+    <td align="center"><a href="assets/real-world/ball-pickup.mp4"><img src="assets/real-world/ball-pickup.gif" alt="Picking up the tennis ball"></a></td>
+    <td align="center"><a href="assets/real-world/ball-transfer.mp4"><img src="assets/real-world/ball-transfer.gif" alt="Moving the ball between plates"></a></td>
     <td align="center"><a href="assets/real-world/bottle-basket.mp4"><img src="assets/real-world/bottle-basket.gif" alt="Putting the bottle in the basket"></a></td>
-    <td align="center"><a href="assets/real-world/ball-plate.mp4"><img src="assets/real-world/ball-plate.gif" alt="Putting the tennis ball on the pink plate"></a></td>
     <td align="center"><a href="assets/real-world/rag-basket.mp4"><img src="assets/real-world/rag-basket.gif" alt="Putting the cloth in the pink basket"></a></td>
   </tr>
 </table>
