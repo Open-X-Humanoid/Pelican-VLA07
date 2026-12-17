@@ -371,7 +371,7 @@ dataset's action mean/std must describe these relative actions. Pass the matchin
 **The output directory already exists.** Neither the conversion nor a new training run overwrites
 existing results. Pick a new `--output-dir`, or use `--resume=true` to continue a run.
 
-**An older checkpoint has unknown config fields** (for example `empty_cameras`). Rebuild the base
+**An older checkpoint has unknown config fields.** Rebuild the base
 from the original checkpoint with the current `convert_original_checkpoint.py`.
 
 ## 11. Recommended order

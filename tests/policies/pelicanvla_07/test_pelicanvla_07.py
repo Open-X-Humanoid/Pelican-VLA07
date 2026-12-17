@@ -336,6 +336,19 @@ def test_validate_features_requires_an_image(tiny_vlm_dir):
         config.validate_features()
 
 
+def test_config_accepts_legacy_empty_cameras(tiny_vlm_dir, tmp_path):
+    from lerobot.configs import PreTrainedConfig
+
+    make_config(tiny_vlm_dir)._save_pretrained(tmp_path)
+    config = json.loads((tmp_path / "config.json").read_text())
+    config["empty_cameras"] = 0
+    (tmp_path / "config.json").write_text(json.dumps(config))
+    assert PreTrainedConfig.from_pretrained(tmp_path).empty_cameras == 0
+
+    with pytest.raises(ValueError, match="empty cameras"):
+        PelicanVLA07Config(empty_cameras=1)
+
+
 def test_pad_vector():
     assert pad_vector(torch.ones(2, 3), 5).shape == (2, 5)
     assert pad_vector(torch.ones(2, 6), 5).shape == (2, 6)

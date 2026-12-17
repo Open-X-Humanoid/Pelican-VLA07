@@ -33,7 +33,7 @@ STEP_DIR="$(dirname "${CKPT%/}")"
 EVAL_OUTPUT_DIR="${EVAL_OUTPUT_DIR:-$(dirname "$(dirname "${STEP_DIR}")")/eval_$(basename "${STEP_DIR}")_$(date +%m%d_%H%M%S)}"
 
 # A checkpoint written by an older revision of the policy can carry config fields the current
-# config class no longer has (e.g. `empty_cameras`), which makes `from_pretrained` fail. Evaluate
+# config class no longer has, which makes `from_pretrained` fail. Evaluate
 # through a view of the checkpoint directory: symlinks to every file plus a config.json without the
 # unknown fields. The original checkpoint is not touched.
 CKPT_VIEW="${EVAL_OUTPUT_DIR}/checkpoint_view"

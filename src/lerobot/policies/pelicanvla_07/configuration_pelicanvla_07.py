@@ -120,9 +120,18 @@ class PelicanVLA07Config(PreTrainedConfig):
     scheduler_decay_steps: int = 40_000
     scheduler_decay_lr: float = 5e-6
 
+    # Unused. Kept only so that config.json files written by earlier revisions, which carry
+    # `empty_cameras: 0`, still parse under draccus; padding with empty cameras is not supported.
+    empty_cameras: int = 0
+
     def __post_init__(self):
         """Validate the chunking, dtype and bottleneck settings."""
         super().__post_init__()
+
+        if self.empty_cameras != 0:
+            raise ValueError(
+                f"PelicanVLA-0.7 does not support empty cameras, got empty_cameras={self.empty_cameras}"
+            )
 
         if self.n_action_steps > self.chunk_size:
             raise ValueError(

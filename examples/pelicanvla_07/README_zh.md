@@ -339,7 +339,7 @@ CUDA_VISIBLE_DEVICES=0 lerobot-train \
 
 **输出目录已经存在。** 数据转换和新的训练任务都不会覆盖已有结果。请换一个新的 `--output-dir`；要继续旧任务，使用 `--resume=true`。
 
-**旧 checkpoint 报未知配置字段**（例如 `empty_cameras`）。用当前版本的 `convert_original_checkpoint.py` 从原始 checkpoint 重新生成基座。
+**旧 checkpoint 报未知配置字段。**用当前版本的 `convert_original_checkpoint.py` 从原始 checkpoint 重新生成基座。
 
 ## 11. 推荐的执行顺序
 
