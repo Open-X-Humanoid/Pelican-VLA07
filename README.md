@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2607.06655"><img src="https://img.shields.io/badge/arXiv-2607.06655-b31b1b.svg" alt="arXiv: 2607.06655"></a>
+  <a href="https://huggingface.co/X-Humanoid/PelicanVLA_Lerobot"><img src="https://img.shields.io/badge/Hugging%20Face-Checkpoints-ffcc4d?logo=huggingface" alt="Hugging Face: Checkpoints"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="Python 3.12+"></a>
   <a href="https://github.com/huggingface/lerobot"><img src="https://img.shields.io/badge/based%20on-LeRobot%20v0.6.2-yellow" alt="Based on LeRobot v0.6.2"></a>
@@ -14,6 +15,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2607.06655">Paper</a> ·
+  <a href="https://huggingface.co/X-Humanoid/PelicanVLA_Lerobot">Checkpoints</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#evaluation">Evaluation</a> ·
   <a href="#getting-started">Getting Started</a> ·
@@ -196,7 +198,15 @@ A Pelican-VLA 0.7 checkpoint in LeRobot format is a directory containing `config
 `model.safetensors`, `policy_preprocessor.json` and `policy_postprocessor.json`. Set
 `PELICAN_BASE` to this directory.
 
-To convert a checkpoint produced by the original training codebase, pass its
+Converted checkpoints are available on
+[Hugging Face](https://huggingface.co/X-Humanoid/PelicanVLA_Lerobot). Download them and set
+`PELICAN_BASE` to the directory that contains `config.json`:
+
+```bash
+hf download X-Humanoid/PelicanVLA_Lerobot --local-dir ./outputs/PelicanVLA_Lerobot
+```
+
+To convert a checkpoint produced by the original training codebase instead, pass its
 `pretrained_model` directory to the converter:
 
 ```bash
